@@ -5,6 +5,8 @@
  * - product/sections/[section-id]/spec.md     - Section specification
  * - product/sections/[section-id]/data.json   - Sample data
  * - src/sections/[section-id]/[PageName].tsx  - Screen design pages
+ *
+ * Updated: Jan 4 2026
  */
 
 import type { SectionData, ParsedSpec, ScreenDesignInfo, ScreenshotInfo } from '@/types/section'

@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "models": {
+      "integration": "Represents an external tool connection (e.g., Gmail, Outlook) that Lawgbook captures activity from."
+    },
+    "relationships": [
+      "Integrations are configured by the User",
+      "Activities are captured from specific Integrations"
+    ]
+  },
+  "integrations": [
+    {
+      "id": "int-001",
+      "name": "Google Workspace",
+      "provider": "google",
+      "category": "communication",
+      "description": "Capture emails and calendar events from Gmail and Google Calendar.",
+      "status": "connected",
+      "lastSync": "2023-10-24T14:30:00Z",
+      "icon": "google"
+    },
+    {
+      "id": "int-002",
+      "name": "Microsoft 365",
+      "provider": "microsoft",
+      "category": "communication",
+      "description": "Sync emails, calendar events, and Word documents.",
+      "status": "disconnected",
+      "lastSync": null,
+      "icon": "microsoft"
+    },
+    {
+      "id": "int-003",
+      "name": "Zoom",
+      "provider": "zoom",
+      "category": "communication",
+      "description": "Automatically log time for video conferences and client calls.",
+      "status": "connected",
+      "lastSync": "2023-10-24T15:00:00Z",
+      "icon": "zoom"
+    },
+    {
+      "id": "int-004",
+      "name": "Adobe Acrobat",
+      "provider": "adobe",
+      "category": "productivity",
+      "description": "Track time spent reviewing and editing PDF documents.",
+      "status": "error",
+      "errorMessage": "Token expired",
+      "lastSync": "2023-10-23T09:00:00Z",
+      "icon": "adobe"
+    },
+    {
+      "id": "int-005",
+      "name": "Clio",
+      "provider": "clio",
+      "category": "legal",
+      "description": "Sync matters, clients, and push time entries directly to Clio Manage.",
+      "status": "connected",
+      "lastSync": "2023-10-24T15:15:00Z",
+      "icon": "clio"
+    },
+    {
+      "id": "int-006",
+      "name": "Google Chrome",
+      "provider": "chrome",
+      "category": "browser",
+      "description": "Capture legal research and web activity via browser extension.",
+      "status": "connected",
+      "lastSync": "2023-10-24T15:14:00Z",
+      "icon": "chrome"
+    }
+  ]
+}
