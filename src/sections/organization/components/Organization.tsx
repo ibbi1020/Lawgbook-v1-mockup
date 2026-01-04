@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { OrganizationProps, AssignmentFilter, Client, Matter } from '@/../product/sections/organization/types'
 import { ClientRow } from './ClientRow'
 import { RateChangeModal } from './RateChangeModal'
-import { Search, Building2, Briefcase, DollarSign } from 'lucide-react'
+import { Search, Building2, Briefcase } from 'lucide-react'
 
 interface RateEditState {
     isOpen: boolean
@@ -41,11 +41,6 @@ export function Organization({
     const totalClients = clients.length
     const totalMatters = clients.reduce((sum, c) => sum + c.matters.length, 0)
     const assignedMatters = clients.reduce((sum, c) => sum + c.matters.filter(m => m.isAssigned).length, 0)
-    const customRates = clients.reduce((sum, c) => {
-        const clientCustom = c.effectiveRate !== c.standardRate ? 1 : 0
-        const matterCustom = c.matters.filter(m => m.effectiveRate !== m.standardRate).length
-        return sum + clientCustom + matterCustom
-    }, 0)
 
     const handleToggleExpand = (clientId: string) => {
         setExpandedClients(prev => {
@@ -183,15 +178,6 @@ export function Organization({
                                     <span className="text-[10px] text-zinc-500 dark:text-zinc-500 uppercase tracking-wider">Matters</span>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-2">
-                                <div className="p-1.5 rounded-md bg-amber-50 dark:bg-amber-900/30">
-                                    <DollarSign size={14} className="text-amber-600 dark:text-amber-400" />
-                                </div>
-                                <div className="flex flex-col">
-                                    <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{customRates}</span>
-                                    <span className="text-[10px] text-zinc-500 dark:text-zinc-500 uppercase tracking-wider">Custom</span>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -215,8 +201,8 @@ export function Organization({
                         <button
                             onClick={() => handleFilterChange('all')}
                             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${filter === 'all'
-                                    ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm'
-                                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300'
+                                ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm'
+                                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300'
                                 }`}
                         >
                             All Matters
@@ -224,8 +210,8 @@ export function Organization({
                         <button
                             onClick={() => handleFilterChange('assigned')}
                             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${filter === 'assigned'
-                                    ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm'
-                                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300'
+                                ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm'
+                                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-300'
                                 }`}
                         >
                             My Matters
@@ -306,16 +292,16 @@ export function Organization({
                 {/* Legend */}
                 <div className="mt-4 flex items-center gap-6 text-xs text-zinc-400 dark:text-zinc-500">
                     <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50">
-                            Synced
-                        </span>
-                        <span>Rate matches PMS (Clio)</span>
+                        <span className="text-zinc-600 dark:text-zinc-300 font-mono">$350</span>
+                        <span>Synced with Clio</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50">
-                            Custom
-                        </span>
-                        <span>Custom rate set in Lawgbook</span>
+                    <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1.5">
+                            <span className="w-1 h-4 rounded-full bg-gradient-to-b from-teal-400 to-teal-600"></span>
+                            <span className="text-zinc-900 dark:text-zinc-100 font-mono font-semibold">$400</span>
+                            <span className="text-[10px] font-medium text-teal-600 dark:text-teal-400">Edited</span>
+                        </div>
+                        <span>Custom rate (not synced)</span>
                     </div>
                 </div>
             </div>
