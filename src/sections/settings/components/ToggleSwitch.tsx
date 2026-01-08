@@ -25,15 +25,16 @@ export function ToggleSwitch({
                     </p>
                 )}
             </div>
-            {/* Standard toggle switch */}
+            {/* Standard toggle switch with explicit dimensions */}
             <button
                 type="button"
                 role="switch"
                 aria-checked={enabled}
                 disabled={disabled}
                 onClick={() => onChange(!enabled)}
+                style={{ width: '44px', height: '24px', minWidth: '44px' }}
                 className={`
-          relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full 
+          relative flex-shrink-0 cursor-pointer rounded-full 
           transition-colors duration-200 ease-in-out 
           focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900
           ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
@@ -45,11 +46,12 @@ export function ToggleSwitch({
             >
                 <span
                     aria-hidden="true"
+                    style={{ width: '20px', height: '20px' }}
                     className={`
-            pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 
-            transition duration-200 ease-in-out
-            absolute top-0.5
-            ${enabled ? 'left-[22px]' : 'left-0.5'}
+            pointer-events-none block rounded-full bg-white shadow ring-0 
+            transition-transform duration-200 ease-in-out
+            absolute top-[2px]
+            ${enabled ? 'translate-x-[22px]' : 'translate-x-[2px]'}
           `}
                 />
             </button>

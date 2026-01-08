@@ -97,33 +97,30 @@ export function ScreenDesignPage() {
             <div className="flex items-center gap-1 border-r border-stone-200 dark:border-stone-700 pr-4">
               <button
                 onClick={() => setWidthPercent(30)}
-                className={`p-1.5 rounded transition-colors ${
-                  widthPercent <= 40
-                    ? 'bg-stone-200 dark:bg-stone-700 text-stone-900 dark:text-stone-100'
-                    : 'text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
-                }`}
+                className={`p-1.5 rounded transition-colors ${widthPercent <= 40
+                  ? 'bg-stone-200 dark:bg-stone-700 text-stone-900 dark:text-stone-100'
+                  : 'text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+                  }`}
                 title="Mobile (30%)"
               >
                 <Smartphone className="w-4 h-4" strokeWidth={1.5} />
               </button>
               <button
                 onClick={() => setWidthPercent(60)}
-                className={`p-1.5 rounded transition-colors ${
-                  widthPercent > 40 && widthPercent <= 60
-                    ? 'bg-stone-200 dark:bg-stone-700 text-stone-900 dark:text-stone-100'
-                    : 'text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
-                }`}
+                className={`p-1.5 rounded transition-colors ${widthPercent > 40 && widthPercent <= 60
+                  ? 'bg-stone-200 dark:bg-stone-700 text-stone-900 dark:text-stone-100'
+                  : 'text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+                  }`}
                 title="Tablet (60%)"
               >
                 <Tablet className="w-4 h-4" strokeWidth={1.5} />
               </button>
               <button
                 onClick={() => setWidthPercent(100)}
-                className={`p-1.5 rounded transition-colors ${
-                  widthPercent > 60
-                    ? 'bg-stone-200 dark:bg-stone-700 text-stone-900 dark:text-stone-100'
-                    : 'text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
-                }`}
+                className={`p-1.5 rounded transition-colors ${widthPercent > 60
+                  ? 'bg-stone-200 dark:bg-stone-700 text-stone-900 dark:text-stone-100'
+                  : 'text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+                  }`}
                 title="Desktop (100%)"
               >
                 <Monitor className="w-4 h-4" strokeWidth={1.5} />
@@ -248,31 +245,55 @@ export function ScreenDesignFullscreen() {
         }
 
         // Create a wrapper that provides default props to the shell
-        const ShellWrapper = ({ children }: { children?: React.ReactNode }) => {
+        const ShellWrapper = ({ children, currentSectionId }: { children?: React.ReactNode; currentSectionId?: string }) => {
           // Try to get navigation items from shell spec
           const shellInfo = loadShellInfo()
           const specNavItems = shellInfo?.spec?.navigationItems || []
 
           // Parse navigation items from spec (format: "**Label** → Description")
+          // Filter out "Feedback" since MainNav already has a hardcoded Feedback button
           const navigationItems = specNavItems.length > 0
-            ? specNavItems.map((item, index) => {
+            ? specNavItems
+              .map((item, index) => {
                 // Extract label from **Label** format
                 const labelMatch = item.match(/\*\*([^*]+)\*\*/)
                 const label = labelMatch ? labelMatch[1] : item.split('→')[0]?.trim() || `Item ${index + 1}`
+                const sectionSlug = label.toLowerCase().replace(/\s+/g, '-')
                 return {
                   label,
-                  href: `/${label.toLowerCase().replace(/\s+/g, '-')}`,
-                  isActive: index === 0,
+                  href: sectionSlug,
+                  isActive: currentSectionId === sectionSlug,
                 }
               })
+              .filter(item => item.label.toLowerCase() !== 'feedback') // Remove duplicate Feedback
             : [
-                { label: 'Dashboard', href: '/', isActive: true },
-                { label: 'Items', href: '/items' },
-                { label: 'Settings', href: '/settings' },
-              ]
+              { label: 'Dashboard', href: 'dashboard', isActive: currentSectionId === 'dashboard' },
+              { label: 'Integrations', href: 'integrations', isActive: currentSectionId === 'integrations' },
+              { label: 'Organization', href: 'organization', isActive: currentSectionId === 'organization' },
+              { label: 'Settings', href: 'settings', isActive: currentSectionId === 'settings' },
+            ]
 
           const defaultUser = {
             name: 'Demo User',
+          }
+
+          // Navigation handler - navigate between section screen designs
+          const handleNavigate = (href: string) => {
+            // Get section id from href (e.g., "/dashboard" -> "dashboard")
+            const targetSection = href.startsWith('/') ? href.slice(1) : href
+
+            // Define default screen design names for each section
+            const screenDesignMap: Record<string, string> = {
+              'dashboard': 'Dashboard',
+              'integrations': 'IntegrationList',
+              'organization': 'OrganizationView',
+              'settings': 'SettingsView',
+            }
+
+            const screenDesignName = screenDesignMap[targetSection] || `${targetSection.charAt(0).toUpperCase() + targetSection.slice(1)}View`
+
+            // Navigate to the section's screen design fullscreen view
+            window.location.href = `/sections/${targetSection}/screen-designs/${screenDesignName}/fullscreen`
           }
 
           // Pass props dynamically - the shell component decides what it needs
@@ -280,8 +301,9 @@ export function ScreenDesignFullscreen() {
             <ShellComponent
               navigationItems={navigationItems}
               user={defaultUser}
-              onNavigate={() => {}}
-              onLogout={() => {}}
+              onNavigate={handleNavigate}
+              onLogout={() => console.log('Logout clicked')}
+              onFeedback={() => console.log('Feedback clicked')}
             >
               {children}
             </ShellComponent>
@@ -348,7 +370,7 @@ export function ScreenDesignFullscreen() {
           </div>
         }
       >
-        <AppShellComponent>
+        <AppShellComponent currentSectionId={sectionId}>
           <ScreenDesignComponent />
         </AppShellComponent>
       </Suspense>
