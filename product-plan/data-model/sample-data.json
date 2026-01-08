@@ -1,0 +1,72 @@
+{
+  "users": [
+    {
+      "id": "u-1",
+      "name": "Sample Lawyer",
+      "email": "lawyer@example.com",
+      "defaultRatePerHour": 350
+    }
+  ],
+  "clients": [
+    {
+      "id": "c-1",
+      "name": "TechCorp Inc.",
+      "standardRatePerHour": 350,
+      "overrideRatePerHour": null
+    }
+  ],
+  "matters": [
+    {
+      "id": "m-1",
+      "clientId": "c-1",
+      "name": "TechCorp v. Example",
+      "isAssignedToCurrentUser": true,
+      "standardRatePerHour": 350,
+      "overrideRatePerHour": 380
+    }
+  ],
+  "integrations": [
+    {
+      "id": "int-gmail",
+      "name": "Gmail",
+      "category": "email",
+      "status": "connected"
+    },
+    {
+      "id": "int-zoom",
+      "name": "Zoom",
+      "category": "calls",
+      "status": "connected"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-1",
+      "userId": "u-1",
+      "integrationId": "int-gmail",
+      "startedAt": "2025-01-08T09:00:00Z",
+      "endedAt": "2025-01-08T09:15:00Z",
+      "description": "Email thread with opposing counsel",
+      "metadata": {}
+    }
+  ],
+  "timeEntries": [
+    {
+      "id": "t-1",
+      "userId": "u-1",
+      "matterId": "m-1",
+      "activityIds": ["a-1"],
+      "startedAt": "2025-01-08T09:00:00Z",
+      "endedAt": "2025-01-08T09:15:00Z",
+      "durationMinutes": 15,
+      "status": "needs_review",
+      "description": "Review and respond to email from opposing counsel re: scheduling",
+      "utbmsCode": "L110",
+      "ratePerHour": 380,
+      "billableAmount": 95,
+      "integrationIds": ["int-gmail"],
+      "conflict": null
+    }
+  ]
+}
+

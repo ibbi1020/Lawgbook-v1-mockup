@@ -1,0 +1,109 @@
+{
+    "_meta": {
+        "models": {
+            "userProfile": "The current user's profile information including display name, email, and photo.",
+            "timeCaptureSettings": "Configuration for how time entries are captured and processed, including rounding rules and minimum durations.",
+            "displaySettings": "User preferences for how information is displayed in the dashboard, including date/time formats and default views.",
+            "clioSyncSettings": "Configuration for how Lawgbook syncs data with Clio, including confirmation behavior."
+        },
+        "relationships": [
+            "All settings belong to the current logged-in User",
+            "Settings are organized into logical categories for easy navigation"
+        ]
+    },
+    "userProfile": {
+        "id": "user-001",
+        "displayName": "Sarah Mitchell",
+        "email": "s.mitchell@lawfirm.com",
+        "avatarUrl": null,
+        "role": "Associate",
+        "notificationPreferences": {
+            "emailNotifications": true,
+            "inAppNotifications": true,
+            "weeklyDigest": false
+        }
+    },
+    "timeCaptureSettings": {
+        "roundingRule": "6min",
+        "minimumDuration": 3,
+        "autoAssignMatters": true
+    },
+    "displaySettings": {
+        "showPushedEntries": false,
+        "defaultView": "table",
+        "dateFormat": "MM/DD/YYYY",
+        "timeFormat": "12h"
+    },
+    "clioSyncSettings": {
+        "confirmBeforeSync": true,
+        "lastSyncedAt": "2026-01-04T14:23:00Z"
+    },
+    "availableOptions": {
+        "roundingRules": [
+            {
+                "value": "6min",
+                "label": "6 minutes"
+            },
+            {
+                "value": "10min",
+                "label": "10 minutes"
+            },
+            {
+                "value": "15min",
+                "label": "15 minutes"
+            }
+        ],
+        "minimumDurations": [
+            {
+                "value": 1,
+                "label": "1 minute"
+            },
+            {
+                "value": 3,
+                "label": "3 minutes"
+            },
+            {
+                "value": 5,
+                "label": "5 minutes"
+            },
+            {
+                "value": 10,
+                "label": "10 minutes"
+            }
+        ],
+        "defaultViews": [
+            {
+                "value": "timeline",
+                "label": "Timeline"
+            },
+            {
+                "value": "table",
+                "label": "Table"
+            }
+        ],
+        "dateFormats": [
+            {
+                "value": "MM/DD/YYYY",
+                "label": "MM/DD/YYYY"
+            },
+            {
+                "value": "DD/MM/YYYY",
+                "label": "DD/MM/YYYY"
+            },
+            {
+                "value": "YYYY-MM-DD",
+                "label": "YYYY-MM-DD"
+            }
+        ],
+        "timeFormats": [
+            {
+                "value": "12h",
+                "label": "12-hour (2:30 PM)"
+            },
+            {
+                "value": "24h",
+                "label": "24-hour (14:30)"
+            }
+        ]
+    }
+}

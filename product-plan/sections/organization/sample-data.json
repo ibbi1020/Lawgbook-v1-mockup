@@ -1,0 +1,159 @@
+{
+  "_meta": {
+    "models": {
+      "client": "A client company or individual that the firm provides legal services to. Clients have a default billing rate that applies to all their matters.",
+      "matter": "A specific legal case or project for a client. Each matter can have its own billing rate that overrides the client default."
+    },
+    "relationships": [
+      "Each Client has one or more Matters",
+      "Each Matter belongs to exactly one Client",
+      "Matters can be assigned to specific lawyers (users)"
+    ]
+  },
+  "clients": [
+    {
+      "id": "cli-001",
+      "name": "TechCorp Inc.",
+      "standardRate": 350,
+      "overrideRate": null,
+      "effectiveRate": 350,
+      "matters": [
+        {
+          "id": "mat-001",
+          "name": "Patent Application - AI System",
+          "clientId": "cli-001",
+          "standardRate": 350,
+          "overrideRate": 400,
+          "effectiveRate": 400,
+          "isAssigned": true
+        },
+        {
+          "id": "mat-002",
+          "name": "Trademark Dispute - Logo",
+          "clientId": "cli-001",
+          "standardRate": 350,
+          "overrideRate": null,
+          "effectiveRate": 350,
+          "isAssigned": true
+        },
+        {
+          "id": "mat-003",
+          "name": "Employment Agreement Review",
+          "clientId": "cli-001",
+          "standardRate": 350,
+          "overrideRate": null,
+          "effectiveRate": 350,
+          "isAssigned": false
+        }
+      ]
+    },
+    {
+      "id": "cli-002",
+      "name": "BioHealth Systems",
+      "standardRate": 425,
+      "overrideRate": 450,
+      "effectiveRate": 450,
+      "matters": [
+        {
+          "id": "mat-004",
+          "name": "FDA Regulatory Compliance",
+          "clientId": "cli-002",
+          "standardRate": 425,
+          "overrideRate": null,
+          "effectiveRate": 450,
+          "isAssigned": true
+        },
+        {
+          "id": "mat-005",
+          "name": "Clinical Trial Agreement",
+          "clientId": "cli-002",
+          "standardRate": 425,
+          "overrideRate": 500,
+          "effectiveRate": 500,
+          "isAssigned": true
+        }
+      ]
+    },
+    {
+      "id": "cli-003",
+      "name": "Greenfield Properties LLC",
+      "standardRate": 300,
+      "overrideRate": null,
+      "effectiveRate": 300,
+      "matters": [
+        {
+          "id": "mat-006",
+          "name": "Commercial Lease Negotiation",
+          "clientId": "cli-003",
+          "standardRate": 300,
+          "overrideRate": null,
+          "effectiveRate": 300,
+          "isAssigned": false
+        },
+        {
+          "id": "mat-007",
+          "name": "Property Acquisition - Downtown",
+          "clientId": "cli-003",
+          "standardRate": 300,
+          "overrideRate": 350,
+          "effectiveRate": 350,
+          "isAssigned": false
+        },
+        {
+          "id": "mat-008",
+          "name": "Zoning Variance Appeal",
+          "clientId": "cli-003",
+          "standardRate": 300,
+          "overrideRate": null,
+          "effectiveRate": 300,
+          "isAssigned": false
+        }
+      ]
+    },
+    {
+      "id": "cli-004",
+      "name": "Rivera Family Trust",
+      "standardRate": 275,
+      "overrideRate": 250,
+      "effectiveRate": 250,
+      "matters": [
+        {
+          "id": "mat-009",
+          "name": "Estate Planning - 2024 Update",
+          "clientId": "cli-004",
+          "standardRate": 275,
+          "overrideRate": null,
+          "effectiveRate": 250,
+          "isAssigned": true
+        },
+        {
+          "id": "mat-010",
+          "name": "Trust Administration",
+          "clientId": "cli-004",
+          "standardRate": 275,
+          "overrideRate": null,
+          "effectiveRate": 250,
+          "isAssigned": true
+        }
+      ]
+    },
+    {
+      "id": "cli-005",
+      "name": "Apex Manufacturing Co.",
+      "standardRate": 375,
+      "overrideRate": null,
+      "effectiveRate": 375,
+      "matters": [
+        {
+          "id": "mat-011",
+          "name": "Supply Chain Contract Review",
+          "clientId": "cli-005",
+          "standardRate": 375,
+          "overrideRate": null,
+          "effectiveRate": 375,
+          "isAssigned": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "_meta": {
+    "models": {
+      "timeEntries": "Billable work sessions with status, duration, and billing details.",
+      "activities": "Raw events captured from integrations (emails, docs, calls).",
+      "matters": "Client cases available for assignment.",
+      "integrations": "External tools that generate activities."
+    },
+    "relationships": [
+      "TimeEntries are created from one or more Activities",
+      "TimeEntries are assigned to a Matter",
+      "TimeEntries can have conflicts (duplicates with other users)"
+    ]
+  },
+  "timeEntries": [
+    {
+      "id": "te-001",
+      "date": "2023-10-24",
+      "startTime": "09:15",
+      "endTime": "10:30",
+      "duration": 75,
+      "description": "Review and revision of IP licensing agreement for software distribution.",
+      "status": "pending_push",
+      "matterId": "mat-001",
+      "integrationIds": ["word", "outlook"],
+      "billableAmount": 437.50,
+      "hasConflict": false
+    },
+    {
+      "id": "te-002",
+      "date": "2023-10-24",
+      "startTime": "10:45",
+      "endTime": "11:15",
+      "duration": 30,
+      "description": "Client conference call regarding patent infringement strategy.",
+      "status": "needs_review",
+      "matterId": null,
+      "integrationIds": ["zoom"],
+      "billableAmount": 0,
+      "hasConflict": true,
+      "conflictDetails": {
+        "type": "duplicate",
+        "involvedUsers": ["Sarah Chen", "David Miller"],
+        "description": "Duplicate entry detected with David Miller."
+      }
+    },
+    {
+      "id": "te-003",
+      "date": "2023-10-24",
+      "startTime": "11:30",
+      "endTime": "12:15",
+      "duration": 45,
+      "description": "Legal research on precedent cases for trademark dispute.",
+      "status": "pending_push",
+      "matterId": "mat-002",
+      "integrationIds": ["chrome", "westlaw"],
+      "billableAmount": 262.50,
+      "hasConflict": false
+    },
+    {
+      "id": "te-004",
+      "date": "2023-10-24",
+      "startTime": "13:00",
+      "endTime": "13:15",
+      "duration": 15,
+      "description": "Email correspondence with opposing counsel.",
+      "status": "needs_review",
+      "matterId": null,
+      "integrationIds": ["outlook"],
+      "billableAmount": 0,
+      "hasConflict": false
+    },
+    {
+      "id": "te-005",
+      "date": "2023-10-24",
+      "startTime": "14:00",
+      "endTime": "16:00",
+      "duration": 120,
+      "description": "Drafting motion to dismiss.",
+      "status": "pushed",
+      "matterId": "mat-003",
+      "integrationIds": ["word"],
+      "billableAmount": 700.00,
+      "hasConflict": false,
+      "pushedAt": "2023-10-24T16:05:00Z"
+    },
+    {
+      "id": "te-006",
+      "date": "2023-10-24",
+      "startTime": "16:15",
+      "endTime": "16:45",
+      "duration": 30,
+      "description": "Reviewing discovery documents.",
+      "status": "needs_review",
+      "matterId": null,
+      "integrationIds": ["acrobat"],
+      "billableAmount": 0,
+      "hasConflict": false
+    },
+    {
+      "id": "te-007",
+      "date": "2023-10-24",
+      "startTime": "17:00",
+      "endTime": "17:10",
+      "duration": 10,
+      "description": "Quick call with associate.",
+      "status": "pending_push",
+      "matterId": "mat-001",
+      "integrationIds": ["zoom"],
+      "billableAmount": 58.33,
+      "hasConflict": false
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-001",
+      "timeEntryId": "te-001",
+      "type": "document",
+      "source": "Microsoft Word",
+      "description": "Editing License_Agreement_v3.docx",
+      "timestamp": "2023-10-24T09:15:00",
+      "duration": 45
+    },
+    {
+      "id": "act-002",
+      "timeEntryId": "te-001",
+      "type": "email",
+      "source": "Outlook",
+      "description": "Reading email thread: License Terms",
+      "timestamp": "2023-10-24T10:00:00",
+      "duration": 30
+    },
+    {
+      "id": "act-003",
+      "timeEntryId": "te-002",
+      "type": "meeting",
+      "source": "Zoom",
+      "description": "Conference Call: Patent Strategy",
+      "timestamp": "2023-10-24T10:45:00",
+      "duration": 30
+    },
+    {
+      "id": "act-004",
+      "timeEntryId": "te-003",
+      "type": "research",
+      "source": "Chrome",
+      "description": "Browsing WestLaw: Smith v. Jones",
+      "timestamp": "2023-10-24T11:30:00",
+      "duration": 45
+    },
+    {
+      "id": "act-005",
+      "timeEntryId": "te-004",
+      "type": "email",
+      "source": "Outlook",
+      "description": "Drafting reply to Opposing Counsel",
+      "timestamp": "2023-10-24T13:00:00",
+      "duration": 15
+    }
+  ],
+  "matters": [
+    {
+      "id": "mat-001",
+      "name": "001-23: TechCorp Licensing",
+      "client": "TechCorp Inc.",
+      "rate": 350.00
+    },
+    {
+      "id": "mat-002",
+      "name": "002-23: BioHealth Patent Dispute",
+      "client": "BioHealth Systems",
+      "rate": 350.00
+    },
+    {
+      "id": "mat-003",
+      "name": "003-23: General Corporate",
+      "client": "Acme Dynamics",
+      "rate": 350.00
+    },
+    {
+      "id": "mat-004",
+      "name": "004-23: Employee Handbook Review",
+      "client": "Startupify",
+      "rate": 300.00
+    }
+  ],
+  "integrations": [
+    { "id": "word", "name": "Microsoft Word", "icon": "FileText" },
+    { "id": "outlook", "name": "Outlook", "icon": "Mail" },
+    { "id": "zoom", "name": "Zoom", "icon": "Video" },
+    { "id": "chrome", "name": "Google Chrome", "icon": "Globe" },
+    { "id": "westlaw", "name": "WestLaw", "icon": "Scale" },
+    { "id": "acrobat", "name": "Adobe Acrobat", "icon": "File" }
+  ]
+}
